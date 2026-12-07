@@ -1,0 +1,14 @@
+import { Router } from 'express';
+import { getListings, getListingById, getCategories, getListingsByVibe, getTrendingListings, getMyHostListings, createListing, updateListing, deleteListing, } from '../controllers/listingController.js';
+import { protect, authorize } from '../middleware/auth.js';
+const router = Router();
+router.get('/', getListings);
+router.get('/categories', getCategories);
+router.get('/vibes', getListingsByVibe);
+router.get('/trending', getTrendingListings);
+router.get('/my-listings', protect, getMyHostListings);
+router.get('/:id', getListingById);
+router.post('/', protect, authorize('user', 'host', 'admin'), createListing);
+router.put('/:id', protect, authorize('user', 'host', 'admin'), updateListing);
+router.delete('/:id', protect, authorize('admin'), deleteListing);
+export default router;
